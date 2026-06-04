@@ -1,0 +1,66 @@
+@import './variables.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-rice text-ink-black font-sans antialiased;
+    min-height: 100dvh;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-seal-red/20 text-ink-black;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-ink-light rounded-full;
+  }
+}
+
+@layer components {
+  .ink-wash-bg {
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(45,45,45,0.03) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(45,45,45,0.04) 0%, transparent 50%),
+      radial-gradient(ellipse at 40% 80%, rgba(196,58,49,0.03) 0%, transparent 50%);
+  }
+
+  .mountain-bg {
+    background:
+      linear-gradient(180deg, transparent 65%, rgba(45,45,45,0.06) 65%, rgba(45,45,45,0.1) 75%, transparent 75%),
+      linear-gradient(180deg, transparent 55%, rgba(45,45,45,0.04) 55%, rgba(45,45,45,0.08) 62%, transparent 62%),
+      linear-gradient(180deg, transparent 45%, rgba(45,45,45,0.03) 45%, rgba(45,45,45,0.05) 50%, transparent 50%);
+  }
+
+  .ink-card {
+    @apply bg-rice-light rounded-lg;
+    box-shadow: 0 2px 12px rgba(45,45,45,0.06), 0 1px 3px rgba(45,45,45,0.04);
+  }
+
+  .ink-btn {
+    @apply px-5 py-2.5 rounded-full bg-ink-black text-rice text-sm
+           transition-all duration-300 ease-out
+           hover:bg-ink-dark active:scale-[0.97]
+           disabled:opacity-50 disabled:cursor-not-allowed
+           font-sans tracking-wide;
+  }
+
+  .ink-input {
+    @apply bg-transparent border-b border-ink-light py-2 text-sm
+           outline-none transition-all duration-300
+           placeholder:text-ink-gray/50
+           focus:border-ink-black;
+  }
+}

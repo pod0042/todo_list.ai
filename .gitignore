@@ -22,4 +22,8 @@ Thumbs.db
 # Database
 *.db
 
+# Skills / AI tooling
+.agents/
+skills-lock.json
+
 
